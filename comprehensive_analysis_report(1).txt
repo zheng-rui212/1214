@@ -1,0 +1,69 @@
+================================================================================
+COMPREHENSIVE MACHINE LEARNING ANALYSIS REPORT
+================================================================================
+
+1. DATASET INFORMATION
+   Original dataset shape: (6244, 63)
+   Features after selection: 17
+   Training set: (396, 63)
+   Test set: (171, 63)
+   External validation set: (243, 63)
+   Class distribution: {'Negative': np.int64(405), 'Positive': np.int64(405)}
+   Gender distribution: 68.9% Male, 31.1% Female
+   Age distribution: 49.2 ± 20.4 years
+
+2. FEATURE SELECTION RESULTS
+   LASSO selected features: 63
+   Boruta confirmed features: 17
+   Gender in final features: False
+   Age in final features: True
+   Top 10 features by selection ranking:
+      1. age (Boruta rank: 1)
+     17. Mean Corpuscular Volume (Boruta rank: 1)
+     62. ApoB (Boruta rank: 1)
+     61. ApoA1 (Boruta rank: 1)
+     60. LDL-C (Boruta rank: 1)
+     59. HDL-C (Boruta rank: 1)
+     58. Total Cholesterol (Boruta rank: 1)
+     57. Triglycerides  (Boruta rank: 1)
+     63. Lipoprotein(a) (Boruta rank: 1)
+     52. Magnesium  (Boruta rank: 1)
+
+3. MODEL PERFORMANCE SUMMARY
+   Best model on test set: RandomForest (AUC: 0.8750)
+   All models performance (Test Set AUC):
+     RandomForest         AUC: 0.8750, Accuracy: 0.7895, F1: 0.7955
+     XGBoost              AUC: 0.8514, Accuracy: 0.7544, F1: 0.7692
+     LightGBM             AUC: 0.8494, Accuracy: 0.7427, F1: 0.7556
+     SVM                  AUC: 0.7874, Accuracy: 0.7251, F1: 0.7219
+     LogisticRegression   AUC: 0.7592, Accuracy: 0.6784, F1: 0.6893
+     MLP                  AUC: 0.7326, Accuracy: 0.6725, F1: 0.6818
+
+4. EXTERNAL VALIDATION PERFORMANCE
+     RandomForest         AUC: 0.8447
+     LightGBM             AUC: 0.8374
+     XGBoost              AUC: 0.8239
+     SVM                  AUC: 0.7743
+     MLP                  AUC: 0.6927
+     LogisticRegression   AUC: 0.6705
+
+5. KEY FINDINGS AND RECOMMENDATIONS
+   - Top 3 most important features: Lipoprotein(a), Total Cholesterol, LDL-C
+   - Age is an important predictive feature in the model
+   - Best performing model: RandomForest
+   - Model generalizes well to external validation (AUC: 0.8447)
+   - Recommended for clinical use: RandomForest
+
+6. GENERATED OUTPUT FILES
+   - descriptive_statistics.csv/.pdf: Comprehensive statistical analysis
+   - gender_distribution_by_class.csv/.png/.pdf: Gender analysis
+   - age_distribution_by_class.csv/.png/.pdf: Age analysis
+   - age_group_distribution_by_class.csv/.png/.pdf: Age group analysis
+   - significant_features_analysis.png/.pdf: Statistical significance analysis
+   - comprehensive_analysis_results_complete.xlsx: All analysis results
+   - Multiple visualization charts (ROC, calibration, feature importance, etc.)
+   - best_model_pipeline_complete.pkl: Trained model pipeline
+
+================================================================================
+Report generated successfully
+================================================================================
